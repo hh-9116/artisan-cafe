@@ -1,0 +1,710 @@
+/* === DESIGN SYSTEM (Palette A) === */
+:root {
+    /* Colors */
+    --bg-cream: #fff8f0; /* Main Background */
+    --soft-pink: #fceef5; /* Sections / Cards */
+    --rose-milk: #f8d7e3; /* Accents / Hovers */
+    --deep-rose: #f3b7c2; /* Stronger Pink for accents */
+    --text-brown: #6b4f4f; /* Main Text */
+    --deep-brown: #4a3636; /* Headings */
+    --pure-white: #ffffff;
+
+    /* Shapes & Effects */
+    --radius: 20px; /* Soft Rounded Corners */
+    --shadow: 0 10px 30px rgba(107, 79, 79, 0.08); /* Soft Shadow */
+
+    /* Fonts */
+    --font-head: "Quicksand", sans-serif;
+    --font-body: "Nunito", sans-serif;
+}
+
+/* === GLOBAL RESET === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-brown);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-head);
+    color: var(--deep-brown);
+}
+
+/* === NAVIGATION BAR === */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+
+    /* Sticky Effect */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    /* Glassmorphism (Frosted Glass Look) */
+    background: rgba(255, 248, 240, 0.9); /* Semi-transparent Cream */
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(107, 79, 79, 0.05);
+}
+
+/* Logo Styling */
+.logo {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--deep-brown);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+/* Navigation Links */
+.nav-links {
+    display: flex;
+    gap: 40px; /* Space between links */
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-brown);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+/* Hover Effect (Turns Pink) */
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--deep-rose); /* Slightly darker pink for readability */
+}
+
+/* Button Styling (Pill Shape) */
+.btn-primary {
+    background-color: var(--deep-rose);
+    color: var(--deep-brown);
+    padding: 10px 25px;
+    border-radius: 50px; /* Fully rounded pill */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(248, 215, 227, 0.5); /* Pink Glow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px); /* Moves up slightly */
+    box-shadow: 0 6px 20px rgba(248, 215, 227, 0.8);
+    background-color: var(--rose-milk);
+}
+
+/* === HERO SECTION === */
+.hero {
+    /* The Soft Gradient Background */
+    background: linear-gradient(135deg, var(--bg-cream) 0%, #fff0f5 100%);
+    padding: 80px 5% 100px; /* Top, Sides, Bottom */
+    min-height: 90vh; /* Takes up most of the screen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 100%;
+    gap: 50px;
+}
+
+/* Typography Styling */
+.hero-text {
+    flex: 1;
+    /* Animation: Slide Up */
+    animation: fadeUp 1s ease-out forwards;
+    opacity: 0; /* Starts hidden */
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--deep-brown);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    color: var(--text-brown);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+/* Secondary Button (Ghost Style) */
+.btn-secondary {
+    display: inline-block;
+    margin-left: 15px;
+    text-decoration: none;
+    color: var(--deep-brown);
+    font-weight: 700;
+    border-bottom: 2px solid var(--deep-rose);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    color: var(--deep-rose);
+    border-color: var(--deep-rose);
+}
+
+/* Image Styling */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /* Animation: Slide Up but slower */
+    animation: fadeUp 1s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 450px; /* Made it slightly smaller */
+    height: 550px; /* FORCE a fixed height */
+    object-fit: cover; /* Crops the image perfectly if it's too big */
+    border-radius: var(--radius); /* The "Floaty" Shadow */
+    box-shadow: 20px 20px 0px var(--rose-milk);
+    transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+    transform: scale(1.02) rotate(1deg); /* Cute tilt on hover */
+}
+
+/* === ANIMATIONS (The Advanced Part) === */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === MOBILE RESPONSIVENESS === */
+/* If screen is smaller than 768px (Tablets/Phones) */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse; /* Puts image on top, text on bottom */
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-image img {
+        max-width: 80%;
+        margin-bottom: 30px;
+    }
+}
+
+/* === FEATURES SECTION === */
+.features {
+    padding: 80px 5%;
+    background-color: var(--bg-cream); /* seamless blend */
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    /* THE CSS GRID FLEX */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.feature-card {
+    background: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: var(--radius);
+    /* Soft Shadow */
+    box-shadow: 0 10px 30px rgba(107, 79, 79, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(107, 79, 79, 0.05);
+}
+
+/* Hover Effect: Card floats up */
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(107, 79, 79, 0.1);
+    border-color: var(--rose-milk);
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: var(--soft-pink);
+    width: 80px;
+    height: 80px;
+    line-height: 80px; /* Centers text vertically */
+    border-radius: 50%; /* Circle shape */
+    margin-left: auto;
+    margin-right: auto; /* Centers the circle */
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: #888;
+}
+
+/* === PARALLAX SECTION === */
+.parallax {
+    /* 1. The Image */
+    /* RIGHT (Relative Web path with forward slashes) */
+    background-image: url("../assets/images/Pink-clouds.jpg");
+    /* 2. The Size */
+    min-height: 500px;
+
+    /* 3. THE MAGIC (Makes the background stay still) */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Optional Darker Overlay (so text pops) */
+.parallax-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1); /* Very subtle tint */
+}
+
+/* The White Box in the middle */
+.about-card {
+    background: rgba(255, 255, 255, 0.9); /* Almost solid white */
+    padding: 50px;
+    max-width: 700px;
+    text-align: center;
+    border-radius: var(--radius);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.about-card h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: var(--deep-brown);
+}
+
+.about-card p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text-brown);
+}
+
+/* === MOBILE FIX === */
+/* Parallax doesn't work well on some phones (iOS), so we turn it off on mobile */
+@media (max-width: 768px) {
+    .parallax {
+        background-attachment: scroll;
+    }
+
+    .about-card {
+        margin: 20px;
+        padding: 30px;
+    }
+}
+
+/* === FOOTER === */
+.footer {
+    background-color: var(--deep-brown);
+    color: var(--bg-cream);
+    padding: 60px 5% 20px; /* Top, Sides, Bottom */
+    margin-top: auto;
+}
+
+.footer-container {
+    display: grid;
+    /* Creates 4 equal columns that stack automatically on mobile */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.footer-col h3 {
+    color: var(--rose-milk);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.footer-col h4 {
+    color: var(--bg-cream);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.footer-col p {
+    font-size: 0.9rem;
+    color: rgba(255, 248, 240, 0.7); /* Slightly transparent white */
+    line-height: 1.6;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: rgba(255, 248, 240, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: var(--rose-milk);
+    padding-left: 5px; /* Slight slide effect */
+}
+
+/* Social Circles */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--bg-cream);
+    text-decoration: none;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: var(--rose-milk);
+    color: var(--deep-brown);
+    transform: translateY(-3px);
+}
+
+/* Copyright Bar */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(255, 248, 240, 0.5);
+}
+
+/* === MENU PAGE STYLING === */
+
+/* The Header Area */
+.page-header {
+    background-color: var(--soft-pink);
+    text-align: center;
+    padding: 100px 20px 60px; /* Large top padding to clear the sticky nav */
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    color: var(--deep-brown);
+}
+
+.section-title {
+    text-align: center;
+    margin: 60px 0 40px;
+    font-size: 2rem;
+    color: var(--deep-rose);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0px var(--soft-pink);
+}
+
+/* The Grid System */
+.menu-section {
+    padding: 0 5% 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu-grid {
+    display: grid;
+    /* Two columns for magazine feel */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+}
+
+/* The Individual Card */
+.menu-item {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden; /* Keeps the image inside the rounded corners */
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+    position: relative; /* For the button positioning */
+    /* NEW: Horizontal Layout Rules */
+    display: flex;
+    align-items: center;
+    padding: 20px; /* Added padding around the whole card */
+    gap: 20px; /* Space between image and text */
+}
+
+.menu-item:hover {
+    transform: translateY(-5px); /* Lift up effect */
+}
+
+.menu-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border-radius: 15px; /* Rounded image corners */
+}
+
+/* Image Zoom on Hover */
+.menu-item:hover img {
+    transform: scale(1.05);
+}
+
+.menu-details {
+    flex: 1;
+}
+
+.menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.menu-header h3 {
+    font-size: 1.2rem;
+    color: var(--deep-brown);
+}
+
+.price {
+    font-weight: 700;
+    color: var(--deep-rose);
+    font-size: 1.1rem;
+}
+
+.menu-item p {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+/* The Cute "+" Button */
+.btn-add {
+    background: var(--bg-cream);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: var(--deep-brown);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.3s;
+
+    /* Position it absolutely in the bottom right */
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+.btn-add:hover {
+    background: var(--rose-milk);
+    color: white;
+}
+
+/* === GALLERY PAGE === */
+.gallery-section {
+    padding: 0 5% 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.masonry-grid {
+    /* The Pinterest Effect */
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.gallery-item {
+    /* Prevents the image from being cut in half between columns */
+    break-inside: avoid;
+    margin-bottom: 20px; /* Space between vertical items */
+
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    display: block; /* Removes weird tiny space below images */
+    border-radius: var(--radius);
+    transition: transform 0.4s ease;
+}
+
+/* Hover Effect: Zoom and slight rotation */
+.gallery-item:hover img {
+    transform: scale(1.03);
+    filter: brightness(0.95); /* Slightly dims it for mood */
+}
+
+/* === MOBILE RESPONSIVENESS === */
+@media (max-width: 768px) {
+    .masonry-grid {
+        column-count: 2; /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 480px) {
+    .masonry-grid {
+        column-count: 1; /* 1 column on phones */
+    }
+}
+
+/* === CONTACT PAGE === */
+.contact-section {
+    padding: 0 5% 100px;
+}
+
+.contact-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+
+    /* Split layout */
+    display: flex;
+    flex-wrap: wrap; /* Stacks on mobile */
+}
+
+/* Left Side Styling */
+.contact-info {
+    flex: 1;
+    background: var(--rose-milk);
+    padding: 50px;
+    color: var(--deep-brown);
+    min-width: 300px;
+}
+
+.contact-info h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.contact-info p {
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.info-item .icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    background: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+/* Right Side (Form) Styling */
+.contact-form {
+    flex: 1.5; /* Takes up more space than info */
+    padding: 50px;
+    min-width: 300px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--deep-brown);
+}
+
+/* Making Inputs Cute */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--rose-milk);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: var(--bg-cream);
+}
+
+/* When you click inside the box */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--deep-rose);
+    background: white;
+    box-shadow: 0 0 10px rgba(243, 183, 194, 0.3);
+}
+
+.contact-form button {
+    width: 100%; /* Full width button */
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
